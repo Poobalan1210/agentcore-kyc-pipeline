@@ -248,6 +248,31 @@ class TestFindMrzLines:
         """Half an MRZ is not parseable, and guessing the other half would fabricate fields."""
         assert find_mrz_lines(["PASSPORT", US_LINE1]) is None
 
+    def test_restores_the_filler_ocr_drops_from_line_1(self):
+        """Real Textract output from demo-us-03-passport.jpg: line 1 loses its trailing `<` run,
+        line 2 comes back whole. The MRZ is still found, parsed and check-digit verified."""
+        lines = [
+            "UNITED STATES DEPARTMENT OF STATE (SPECIMEN)",
+            "P<USAKORVAL<<NADIA<ROSE<",
+            "6294173084USA8702115F3002108<<<<<<<<<<<<<<02",
+            "Persona DEMO-US-03 - synthetic data, no real subject. Jurisdiction: US.",
+        ]
+        found = find_mrz_lines(lines)
+        assert found is not None
+        assert found[0] == "P<USAKORVAL<<NADIA<ROSE".ljust(44, "<")
+        result = parse_from_lines(lines, today=TODAY)
+        assert isinstance(result, ParsedMrz)
+        assert (result.surname, result.given_names) == ("KORVAL", "NADIA ROSE")
+        assert result.all_check_digits_valid
+
+    def test_a_short_line_1_alone_is_still_not_an_mrz(self):
+        """The filler is restored only before a full line 2, so half an MRZ stays unparseable."""
+        assert find_mrz_lines(["PASSPORT", "P<USAKORVAL<<NADIA<ROSE<"]) is None
+
+    def test_a_short_line_that_is_not_line_1_is_not_padded(self):
+        """A short line that does not start with a document code and issuing state is left alone."""
+        assert find_mrz_lines(["12345<<", US_LINE2]) is None
+
     def test_parse_from_lines_end_to_end(self):
         result = parse_from_lines(["PASSPORT", US_LINE1, US_LINE2, "footer"], today=TODAY)
         assert isinstance(result, ParsedMrz)
