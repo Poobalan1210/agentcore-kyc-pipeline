@@ -9,8 +9,8 @@ import boto3
 from botocore.exceptions import ClientError
 
 REGION = "us-east-1"
-ACCT = "633898796092"
-HARNESS = "arn:aws:bedrock-agentcore:us-east-1:633898796092:harness/kyc90_router-6oEXh6o2ax"
+ACCT = "111122223333"
+HARNESS = "arn:aws:bedrock-agentcore:us-east-1:111122223333:harness/kyc90_router-6oEXh6o2ax"
 
 sts = boto3.client("sts")
 who = sts.get_caller_identity()

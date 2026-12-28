@@ -4,7 +4,8 @@ Decisions that changed the build, with the reasoning that produced them. Each en
 what was rejected as well as what was chosen, because the rejected option is usually the more
 useful half a year later.
 
-Spec-level decisions live in the D-table in `requirements.md`. This file carries the ones that
+Spec-level decisions lived in the original requirements spec, which is not part of this repository
+(so are the R-, F-, A- and B- IDs cited below). This file carries the ones that
 need more room than a table cell, plus the production guidance that differs from what the proof
 of concept actually does.
 
@@ -18,7 +19,7 @@ of concept actually does.
 
 AWS Rekognition may use images and video submitted to the Face Liveness API to improve its ML
 services (F-45). The only mechanism AWS offers to stop this is an **AWS Organizations AI
-services opt-out policy** — an Organization-level policy type. Account `633898796092` is
+services opt-out policy** — an Organization-level policy type. Account `<ACCOUNT_ID>` is
 standalone: `DescribeOrganization` returns `AWSOrganizationsNotInUseException`, so the policy
 type is not available to it at all (F-73).
 
@@ -67,7 +68,7 @@ verbal only, **AC-45 fails** — this is a criterion, not a preference.
 
 **2. Every deletion claim is scoped to our bucket.**
 
-Our lifecycle rule empties `kyc90-demo-biometric-633898796092` within 24 hours, and that is a
+Our lifecycle rule empties `kyc90-demo-biometric-<ACCOUNT_ID>` within 24 hours, and that is a
 real control. But Rekognition keeps reference and audit images in its own service account, and
 those copies are outside our reach. An audience hearing "the images are deleted" understands
 "the face is gone," and that is false.
@@ -366,8 +367,8 @@ person's application. Locking those for seven years, beyond anyone's reach, serv
 and contradicts R36's rule that a real face stays deletable. GOVERNANCE still refuses an
 ordinary delete, so the lock can be shown, while an administrator can remove an object at once
 with the bypass and anyone can after a day.
-**Not undone:** a retention change applies only to objects written after it. In account
-333105300941, the four `_verify/` probes written under COMPLIANCE before this change stay until
+**Not undone:** a retention change applies only to objects written after it. In one
+existing demo account, the four `_verify/` probes written under COMPLIANCE before this change stay until
 2033-09-30, so those four evidence buckets cannot be deleted before then. They are 46 bytes each.
 
 ## D-36 — The demo's face check moves, it does not flash

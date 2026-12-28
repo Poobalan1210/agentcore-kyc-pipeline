@@ -4,7 +4,7 @@ import json
 import boto3
 
 REGION = "us-east-1"
-ACCT = "633898796092"
+ACCT = "111122223333"
 BUCKET = f"kyc90-evidence-us-{ACCT}"
 KEY = "synthetic/passport-001.png"
 

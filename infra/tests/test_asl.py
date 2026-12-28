@@ -36,7 +36,7 @@ AGENT_KEYS = ("briefing", "documents", "identity", "fraud", "prescreen", "compli
 # F-85: plain harness ARNs. An endpoint-suffixed ARN is rejected by the invokeHarness integration
 # with "Invalid harness ARN format", so the pinned endpoint travels in `Qualifier` instead.
 HARNESS_ARNS = {
-    k: f"arn:aws:bedrock-agentcore:us-east-1:633898796092:harness/kyc90_{k}-x"
+    k: f"arn:aws:bedrock-agentcore:us-east-1:111122223333:harness/kyc90_{k}-x"
     for k in AGENT_KEYS
 }
 ENDPOINTS = HARNESS_ARNS
@@ -44,17 +44,17 @@ MODELS = {k: "us.amazon.nova-lite-v1:0" for k in AGENT_KEYS}
 PINS = {
     "endpointName": "live",
     "harnessVersion": "briefing=1,documents=1,identity=1,fraud=1,prescreen=1",
-    "policyEngineVersion": "arn:aws:bedrock-agentcore:us-east-1:633898796092:policy-engine/pe#LOG_ONLY",
-    "gatewayArn": "arn:aws:bedrock-agentcore:us-east-1:633898796092:gateway/kycgateway-us-abc",
+    "policyEngineVersion": "arn:aws:bedrock-agentcore:us-east-1:111122223333:policy-engine/pe#LOG_ONLY",
+    "gatewayArn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/kycgateway-us-abc",
 }
-ACCOUNT_FN = "arn:aws:lambda:us-east-1:633898796092:function:kyc90-account-stub"
+ACCOUNT_FN = "arn:aws:lambda:us-east-1:111122223333:function:kyc90-account-stub"
 COMMON = dict(
     case_table="kyc90-cases",
     harness_arns=HARNESS_ARNS,
     model_ids=MODELS,
-    decision_engine_arn="arn:aws:lambda:us-east-1:633898796092:function:kyc90-decision",
-    audit_writer_arn="arn:aws:lambda:us-east-1:633898796092:function:kyc90-audit",
-    review_queue_url="https://sqs.us-east-1.amazonaws.com/633898796092/kyc90-review",
+    decision_engine_arn="arn:aws:lambda:us-east-1:111122223333:function:kyc90-decision",
+    audit_writer_arn="arn:aws:lambda:us-east-1:111122223333:function:kyc90-audit",
+    review_queue_url="https://sqs.us-east-1.amazonaws.com/111122223333/kyc90-review",
     account_function_arn=ACCOUNT_FN,
     audit_pins=PINS,
 )

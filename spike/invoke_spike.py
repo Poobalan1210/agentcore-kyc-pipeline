@@ -21,7 +21,7 @@ from botocore.exceptions import ClientError
 
 REGION = "us-east-1"
 HARNESS_ARN = (
-    "arn:aws:bedrock-agentcore:us-east-1:633898796092:"
+    "arn:aws:bedrock-agentcore:us-east-1:111122223333:"
     "harness/kycspike_kyc_spike_fraud-wFNik3Ok0E"
 )
 CFG = Config(region_name=REGION, read_timeout=300, connect_timeout=20,

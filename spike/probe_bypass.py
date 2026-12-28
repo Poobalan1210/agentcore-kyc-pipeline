@@ -10,7 +10,7 @@ import json
 import boto3
 
 REGION = "us-east-1"
-ACCT = "633898796092"
+ACCT = "111122223333"
 lam = boto3.client("lambda", region_name=REGION)
 acc = boto3.client("bedrock-agentcore-control", region_name=REGION)
 

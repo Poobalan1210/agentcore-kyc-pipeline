@@ -8,13 +8,17 @@
 # --- CDK ------------------------------------------------------------------
 infra/cdk.out/
 infra/cdk.out.*/
+# The review Lambda's staging copy of api/ + review/, rebuilt on every synth (api_stack.py)
+infra/.build/
 infra/cdk-outputs*.json
 cdk.context.json
 
 # --- account-specific debug/verification artifacts (real ARNs/account IDs, no secrets,
 # but not something to publish either — regenerate locally as needed) -----------------
-infra/verify_harnesses.json
+infra/verify_*.json
 spike/*.json
+spike/proj/**/.cli/
+spike/proj/**/st.json
 spike/*.log
 *.outputs.json
 
@@ -44,6 +48,13 @@ demo-assets/photos/*.jpg
 demo-assets/photos/*.jpeg
 demo-assets/photos/*.png
 !demo-assets/photos/README.md
+
+# --- demo video recorder, scripts and recordings: kept on the presenter's machine only ---------
+demo-video/
+
+# --- Claude Code: launch.json (the console's dev server) is shared, personal settings are not ---
+.claude/*
+!.claude/launch.json
 
 # --- OS / editor ------------------------------------------------------------
 .DS_Store

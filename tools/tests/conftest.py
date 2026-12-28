@@ -132,8 +132,8 @@ class FakeBoto3:
         return self.clients[name]
 
 
-EVIDENCE_BUCKET = "kyc90-evidence-us-633898796092"
-BIOMETRIC_BUCKET = "kyc90-demo-biometric-633898796092"
+EVIDENCE_BUCKET = "kyc90-evidence-us-111122223333"
+BIOMETRIC_BUCKET = "kyc90-demo-biometric-111122223333"
 
 
 def seed_applicant(ddb: FakeDynamo, applicant_id: str = "APP-1", *,

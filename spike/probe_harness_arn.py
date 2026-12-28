@@ -12,7 +12,7 @@ import json
 import boto3
 
 REGION = "us-east-1"
-ACCT = "633898796092"
+ACCT = "111122223333"
 ROLE = f"arn:aws:iam::{ACCT}:role/kyc90-statemachine"
 HARNESS = f"arn:aws:bedrock-agentcore:{REGION}:{ACCT}:harness/kyc90_router-6oEXh6o2ax"
 

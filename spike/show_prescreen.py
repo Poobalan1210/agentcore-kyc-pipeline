@@ -8,7 +8,7 @@ from botocore.config import Config
 
 dat = boto3.client("bedrock-agentcore",
                    config=Config(region_name="us-east-1", read_timeout=300))
-ARN = "arn:aws:bedrock-agentcore:us-east-1:633898796092:harness/kyc90_prescreen-mLvQt9VMaD"
+ARN = "arn:aws:bedrock-agentcore:us-east-1:111122223333:harness/kyc90_prescreen-mLvQt9VMaD"
 
 r = dat.invoke_harness(
     harnessArn=ARN,
