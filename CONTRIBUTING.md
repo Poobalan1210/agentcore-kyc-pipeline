@@ -49,3 +49,7 @@ These are the point of the project, and tests enforce them:
 - Record a significant design choice as a new `D-nn` entry in `docs/DECISIONS.md`.
 - Use `111122223333` as the account id in code and `<ACCOUNT_ID>` in prose.
 - Never commit photos, generated IDs, `.env.local` or AWS outputs. See [docs/DATA.md](docs/DATA.md).
+
+## License
+
+Contributions are accepted under the [Apache License 2.0](LICENSE).

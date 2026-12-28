@@ -149,4 +149,4 @@ Then follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) to configure and start the 
 
 ## License
 
-No license has been chosen yet. Until one is added, the code may be viewed but not reused.
+Licensed under the [Apache License 2.0](LICENSE).
