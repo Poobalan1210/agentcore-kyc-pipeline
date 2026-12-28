@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "kyc-console",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--config", "apps/console/vite.config.ts", "--port", "5174", "--strictPort"],
+      "cwd": "frontend",
+      "port": 5174
+    }
+  ]
+}

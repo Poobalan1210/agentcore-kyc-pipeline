@@ -213,8 +213,9 @@ def find_mrz_lines(lines: list[str]) -> tuple[str, str] | None:
     characters. Position would be the obvious rule and is wrong — OCR line ordering is not
     guaranteed, and the demo documents carry a footer *below* the MRZ.
     """
+    normalised_lines = _restore_line1_filler([normalise_line(line) for line in lines])
     candidates = [
-        normalised for normalised in (normalise_line(line) for line in lines)
+        normalised for normalised in normalised_lines
         if len(normalised) == TD3_LINE_LENGTH and _is_mrz_charset(normalised)
     ]
     if len(candidates) < TD3_LINES:
@@ -227,6 +228,47 @@ def find_mrz_lines(lines: list[str]) -> tuple[str, str] | None:
         if first[1] == _FILLER or first[0].isalpha():
             return first, second
     return candidates[-2], candidates[-1]
+
+
+#: The shortest line 1 worth restoring: document code, filler or type, and the issuing state.
+_LINE1_MIN = 5
+
+
+def _restore_line1_filler(lines: list[str]) -> list[str]:
+    """Put back the trailing `<` filler OCR drops from line 1.
+
+    Textract reads a run of `<` at the end of a line as nothing, so the generated passport's line
+    1 comes back as `P<USAKORVAL<<NADIA<ROSE<` (24 characters) while line 2, whose trailing
+    characters are check digits, comes back whole. Padding line 1 back to 44 is lossless: the
+    name field is filler-padded by definition and line 1 carries no check digit, so nothing can be
+    invented. It is done only for a line shaped like line 1 (document code, then the issuing
+    state) that OCR returned *directly before* a full 44-character MRZ line, so half an MRZ is
+    still not an MRZ.
+    """
+    restored = list(lines)
+    for i in range(len(lines) - 1):
+        line, after = lines[i], lines[i + 1]
+        if (
+            _LINE1_MIN <= len(line) < TD3_LINE_LENGTH
+            and _is_mrz_charset(line)
+            and line[0].isalpha()
+            and all(c.isalpha() or c == _FILLER for c in line[1:_LINE1_MIN])
+            and _FILLER in line
+            and _looks_like_line2(after)
+        ):
+            restored[i] = line.ljust(TD3_LINE_LENGTH, _FILLER)
+    return restored
+
+
+def _looks_like_line2(text: str) -> bool:
+    """A full TD3 line 2: the document number's check digit and the date of birth are digits.
+    A line 1 never has that shape (its positions 10 and 14-19 are name letters or filler)."""
+    return (
+        len(text) == TD3_LINE_LENGTH
+        and _is_mrz_charset(text)
+        and text[9].isdigit()
+        and text[13:19].isdigit()
+    )
 
 
 def _is_mrz_charset(text: str) -> bool:

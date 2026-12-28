@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 import boto3
 
 REGION = "us-east-1"
-ACCT = "633898796092"
+ACCT = "111122223333"
 PHASE1 = f"arn:aws:states:{REGION}:{ACCT}:stateMachine:kyc90-phase1"
 QUEUE_URL = f"https://sqs.{REGION}.amazonaws.com/{ACCT}/kyc90-applicants.fifo"
 

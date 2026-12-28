@@ -20,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "infra"))
 from kyc.asl import phase1_definition, phase2_definition  # noqa: E402
 
 REGION = "us-east-1"
-ACCT = "633898796092"
+ACCT = "111122223333"
 AGENT_KEYS = ("router", "documents", "identity", "fraud", "prescreen", "compliance", "notify")
 
 sfn = boto3.client("stepfunctions", region_name=REGION)

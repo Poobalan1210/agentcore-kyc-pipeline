@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "infra"))
 from kyc.asl import phase1_definition, phase2_definition  # noqa: E402
 
 REGION = "us-east-1"
-ACCT = "633898796092"
+ACCT = "111122223333"
 ROLE = f"arn:aws:iam::{ACCT}:role/kyc90-statemachine"
 APPLICANT = "G9-TEST-0001"
 AGENT_KEYS = ("router", "documents", "identity", "fraud", "prescreen", "compliance", "notify")

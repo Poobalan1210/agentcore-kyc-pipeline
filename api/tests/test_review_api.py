@@ -863,9 +863,9 @@ class TestGetTrace:
         monkeypatch.setenv("AUDIT_BUCKET_NAME", "kyc90-evidence-us")
         monkeypatch.setenv(
             "PHASE1_STATE_MACHINE_ARN",
-            "arn:aws:states:us-east-1:633898796092:stateMachine:kyc90-phase1")
+            "arn:aws:states:us-east-1:111122223333:stateMachine:kyc90-phase1")
         monkeypatch.setenv("AWS_REGION", "us-east-1")
-        monkeypatch.setenv("AWS_ACCOUNT_ID", "633898796092")
+        monkeypatch.setenv("AWS_ACCOUNT_ID", "111122223333")
 
         event = dict(REVIEWER_EVENT_CONTEXT)
         event["pathParameters"] = {"caseId": "CASE-APP-1"}
@@ -941,7 +941,7 @@ class TestGetTrace:
         monkeypatch.setenv("AUDIT_BUCKET_NAME", "kyc90-evidence-us")
         monkeypatch.setenv(
             "PHASE1_STATE_MACHINE_ARN",
-            "arn:aws:states:us-east-1:633898796092:stateMachine:kyc90-phase1")
+            "arn:aws:states:us-east-1:111122223333:stateMachine:kyc90-phase1")
 
         event = dict(REVIEWER_EVENT_CONTEXT)
         event["pathParameters"] = {"caseId": "CASE-APP-1"}

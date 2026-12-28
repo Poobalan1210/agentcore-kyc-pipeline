@@ -1,17 +1,17 @@
 # Measurements
 
 Every number here was measured against the live service. Nothing on this page is an
-estimate. Where a figure is still an estimate it lives in the Assumption Register in
-`.kiro/specs/kyc-90-seconds/requirements.md`, not here.
+estimate. IDs such as A-01, F-22 and R16.1 point at the original requirements spec, which is not
+part of this repository.
 
 | Field | Value |
 |---|---|
-| **Account** | `633898796092` |
+| **Account** | `<ACCOUNT_ID>` |
 | **Primary Region** | `us-east-1` |
-| **Spike harness** | `arn:aws:bedrock-agentcore:us-east-1:633898796092:harness/kycspike_kyc_spike_fraud-wFNik3Ok0E` |
+| **Spike harness** | `arn:aws:bedrock-agentcore:us-east-1:<ACCOUNT_ID>:harness/kycspike_kyc_spike_fraud-wFNik3Ok0E` |
 | **Created via** | `agentcore` CLI `1.0.0-preview.13` → CDK stack `AgentCore-kycspike-default` |
 | **boto3 / botocore** | 1.43.67 |
-| **Raw data** | `spike/spike_results.json`, `spike/reasoning_effort.json`, `spike/cold_start.json` |
+| **Raw data** (not committed: account-specific) | `spike/spike_results.json`, `spike/reasoning_effort.json`, `spike/cold_start.json` |
 
 ---
 

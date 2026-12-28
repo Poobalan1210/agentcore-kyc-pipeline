@@ -20,7 +20,7 @@ section 9 lists what only a live rehearsal can confirm.
 | Each persona's ID printed, to hold up to the webcam | `demo-assets/generated/demo-us-0N-passport.pdf`, at 100% scale | Presenters |
 | Stacks deployed, and the Cedar mode chosen: ENFORCE once section 5 passes, or LOG_ONLY, which Backstage labels *logging, not blocking* (a bare LOG_ONLY read as "the control is off") | `make deploy` (section 5 for ENFORCE) | Operator |
 | Presenter and reviewer accounts in their groups | `scripts/prepare_demo.py users ... --apply` | Operator |
-| The console's env file | section 6 of the README | Operator |
+| The console's env file | [Environment files](DEPLOYMENT.md#environment-files) in the deployment guide | Operator |
 | A full rehearsal, every act, recorded as a backup video | Section 3, end to end | Presenters |
 | Rehearsal measurements in `docs/MEASUREMENTS.md` | `make measure`, `make export` | Operator |
 

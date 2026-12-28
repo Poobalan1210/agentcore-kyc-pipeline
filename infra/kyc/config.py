@@ -5,7 +5,7 @@ generated from these tables rather than restated. R12.8 requires the jurisdictio
 be generated from code so it cannot silently go stale as Region and model availability shift.
 
 Every model and Region choice here traces to a measured fact in
-`.kiro/specs/kyc-90-seconds/requirements.md`. The AU row in particular is not a preference:
+the original requirements spec (not in this repository). The AU row in particular is not a preference:
 `apac.amazon.nova-2-lite-v1:0` does not exist (F-69), and `global.` carries no residency
 guarantee (F-49), so AU cannot use Nova 2 Lite at all (R12.10).
 """

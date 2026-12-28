@@ -32,7 +32,7 @@ print()
 print("probing %s -> %s" % (name, phys))
 for candidate in [
     phys,
-    "arn:aws:bedrock-agentcore:us-east-1:633898796092:harness/%s" % phys,
+    "arn:aws:bedrock-agentcore:us-east-1:111122223333:harness/%s" % phys,
 ]:
     print("\n  candidate resourceArn: %s" % candidate)
     try:

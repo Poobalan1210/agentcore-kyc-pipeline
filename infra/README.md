@@ -1,6 +1,7 @@
 # infra — Python CDK
 
-Python CDK app for the eleven stacks in design §12.3.
+Python CDK app for the nine deployed stacks (listed in the
+[architecture guide](../docs/ARCHITECTURE.md#the-stacks)), plus `KycPolicies`, which exists only for the tests (D-33).
 
 ## Which AgentCore package this repo pins, and why
 
@@ -25,8 +26,8 @@ same client succeed (F-64). The mistake was concluding the CLI was therefore the
 `Harness` and `HarnessEndpoint` (F-74). Harnesses are declared here as L1 `CfnResource`.
 
 So there is no split. This app owns KMS, S3, DynamoDB, IAM, Gateways, policy engines, the seven
-harnesses and their endpoints, state machines, ingress, observability, auth, API and frontend
-hosting.
+harnesses and their endpoints, state machines, ingress, observability, auth and API. The console
+is not hosted: it runs locally with `npm run dev`.
 
 Two traps in the CFN path, both of which cost real deploys:
 
@@ -44,8 +45,8 @@ Do not add `@aws-cdk/aws-bedrock-agentcore-alpha` or the CLI constructs. Mixing 
 
 ## Language policy
 
-Python for the CDK app, every Lambda handler, the decision engine, the router, the account
-stub, the evaluators and all tests. `aws-cdk-lib` for Python, `pytest`, `boto3`.
+Python for the CDK app, every Lambda handler, the decision engine, the account
+stub, the evals and all tests. `aws-cdk-lib` for Python, `pytest`, `boto3`.
 
 React appears in exactly one place — the console (`frontend/apps/console`: the applicant flow,
 review queue and demo controls) — because Face Liveness requires the Amplify JS SDK and `FaceLivenessDetector` is a
@@ -60,12 +61,14 @@ infra/
 ├── cdk.json
 ├── requirements.txt          exact pins, no ranges (A-16)
 ├── pytest.ini
-├── verify_foundation.py      asserts the LIVE account matches the spec
+├── verify_*.py               check the LIVE account; each writes a gitignored verify_*.json
+├── inspect_harnesses.py      checks a synthesised harness template before a deploy
 ├── kyc/
 │   ├── config.py             jurisdictions, agents, quotas — the single source of truth
-│   └── foundation_stack.py   KMS, S3 + Object Lock, DynamoDB, IAM ×10
-└── tests/
-    └── test_foundation_stack.py
+│   ├── asl.py                the Phase 1, 2 and 3 state machines, as data
+│   └── *_stack.py            one file per stack: foundation, tools, gateways, harnesses,
+│                             orchestration, ingress, lifecycle, auth, api, policies
+└── tests/                    assertions on the synthesised templates and state machines
 ```
 
 `kyc/config.py` is deliberately the only place a model ID or Region appears. R12.8 requires the
@@ -76,9 +79,10 @@ stale as availability shifts — and it shifted twice during Phase 0 alone.
 
 ```bash
 make install     # venv + pinned deps
-make test        # 20 assertions against the synthesised template
+make test        # the whole suite, from the repository root
 make synth
-make stage1      # deploy KycFoundation
+make stage1      # deploy all nine stacks
+make stage2      # then the Cedar policies (`make deploy` runs both)
 make verify      # assertions against the live account. Writes a probe object to each evidence
                  # bucket: removed again under the DEMO lock, kept 7 years under COMPLIANCE
 ```
